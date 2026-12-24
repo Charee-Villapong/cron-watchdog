@@ -81,6 +81,6 @@ def read_notify_flag(path: str | Path) -> bool:
         return False
     try:
         data = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return False
-    return data.get("notify") is True
+    return isinstance(data, dict) and data.get("notify") is True
